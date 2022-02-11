@@ -1,0 +1,30 @@
+## Public traffic
+Internet -> Internet Gateway (IGW) -> VPC
+
+## Private traffic
+- Internet -> Virtual Private Gateway -> VPC
+  - VPN!
+- Customer premise -> AWS Direct Connect -> VPC
+  - Dedicated fiber connection
+
+## Subnet
+Control access to the gateway by dividing into subnets (public / private)
+
+## Network ACL
+- subnet level virtual firewall
+- by default, allow all
+- stateless, checks each single packet
+
+## Security group
+- instance level virtual firewall
+- by default, deny all ingress traffic and allow all egress traffic
+- stateful (can bypass return traffic)
+
+## Route 53
+### Routing policies
+- latency
+- geolocation DNS
+- geoproximity
+- weighted round robin
+
+
