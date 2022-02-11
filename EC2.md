@@ -1,0 +1,33 @@
+# EC2
+
+## Plans
+
+- Savings Plans
+  - 利用量のコミットメントと引き換えに割引
+  - コミットメントの量を超えると通常料金
+- Reserved Instances
+  - 割引がある場合もある
+  - All/partial/no upfrontのオプション (no upgrontかつreservedとは？)
+- Dedicated Hosts
+  - no multi-tenancy
+
+Cost Explorerで過去の使用量を見たり、planのrecommendationをもらえる
+
+## Auto Scaling
+
+dynamic scaling and predictive scaling
+
+- Auto scaling group 
+  - minimum capacity
+  - desired capacity  - defaults to minimum
+  - maximum capacity
+
+## Elastic Load Balancing
+
+ELBへの負荷が高まった場合は、ELB自体がスケールする。追加コストなし。
+
+スケールアウト/インしたときにはAuto ScalingがELBに知らせ、ELBが振り分け先を増やす/減らす
+
+システム内のfront end - back end間の通信もELBが使える。decoupled arch
+
+
