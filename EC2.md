@@ -1,5 +1,3 @@
-# EC2
-
 ## Plans
 
 - Savings Plans
