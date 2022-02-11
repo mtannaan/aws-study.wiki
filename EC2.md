@@ -4,6 +4,7 @@
   - 利用量のコミットメントと引き換えに割引
   - コミットメントの量を超えると通常料金
 - Reserved Instances
+  - 1 or 3 years
   - 割引がある場合もある
   - All/partial/no upfrontのオプション (no upgrontかつreservedとは？)
 - Dedicated Hosts
