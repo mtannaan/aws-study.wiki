@@ -1,0 +1,87 @@
+## Elastic Block Store (EBS)
+EC2を使うとき、実際にホストにくっついているinstance store volumeを使うこともできるが、stop/terminateで消えてしまう（再開時に別のホストになるかもしれないので？）
+
+EC2 instanceのlifecycleとは独立なEBS volumeを使うことでデータを永続させる。
+
+- Snapshotを撮れる。Incremental backup.
+- AZ level
+- must be in the same AZ as EC2 instance
+
+
+
+## S3
+- **Object** storage. No delta - the entire file must be uploaded on every change
+- Bucket
+- max 5TB per obj
+- versioning
+
+### Storage classes
+#### S3 standard
+- 11 nines of durability
+- at least 3 AZs
+
+#### S3 standard - infrequent access (IA)
+- lower storage price and a higher retrieval price
+
+#### S3 one zone - infrequent access
+- lower storage cost
+- at least one AZ
+
+#### S3 Intelligent-Tiering
+automated move (with a small additional fee) between standard and IA
+
+#### S3 glacier
+- a few minutes - hours to retrieve
+
+#### S3 glacier deep archive
+- 12 hours to retrieve
+
+### S3 lifecycle management
+move data automatically between tiers
+
+
+## EFS (Elastic file system)
+- access from multiple EC2 instances at the same time
+- Region level
+- auto scales
+
+## RDS (Relational database service)
+- Aurora as one option of the available engines
+
+## Aurora
+- Managed database - MySQL, Postgres
+- 6 copies
+- 15 read replica
+- continuous backup to S3 & point in time recovery
+
+## DynamoDB
+- A serverless KVS
+  - less rigid schema
+- Table
+  - item
+    - attr
+- multi AZ
+- query within single table..?
+
+## DocumentDB
+compatible with MongoDB
+
+## Neptune
+graph DB
+
+## Quantum Ledger Database (QLDB)
+100% immutability
+
+## RedShift
+DWH - historical analytics across complex data
+
+## Database Migration Service (DMS)
+- migrate On-premises / EC2 /RDS => EC2 /RDS
+- use Schema Conversion Tool when DB types do not match
+- also can be used to dev/test, consolidation, continuous replication
+
+## Accelerator
+- Elasticache - cache to improve read time
+- DynamoDB Accelerator (DAX) - sub-ms in-memory cache
+
+
