@@ -1,0 +1,41 @@
+## Shared response model
+- AWS: security of the cloud
+- Customer: security in the cloud
+
+## IAM
+
+- AWS account
+  - Users
+    - root user - can control any resource
+      - MFA is recommended
+    - other users - by default deny all
+  - Policy - a JSON document
+  - Groups - policy is attached
+  - Roles - temporary associated permissions
+
+## AWS Organization
+- manage multiple AWS accounts
+- billing
+- hierarchical grouping (OUs)
+- Service control policy (SCP) - service / API access control
+  - per-account(/OU) control, applies to all user/group/roles in the account
+
+## AWS Artifact
+- Agreements: online agreements
+- Reports: compliance reports done by 3rd parties is available
+
+## DoS attacks
+- UDP flood (big response to fake source IP): security group
+- Slowloris attack => ELB (wait for complete request before talking to frontend)
+- AWS Shield w/ AWS WAF : signature-based
+  - AWS Shield Standard : auto protection at no cost
+  - AWS Shield Advanced : detailed attack diagnostics, handle sophisticated DDoS attacks. paid. 
+
+## AWS KMS (key management service)
+create, manage, and use cryptographic keys. You can also control the use of keys across a wide range of services and in your applications.
+
+## Amazon Inspector
+automated security assessments
+
+## Amazon GuardDuty
+continuous threat detection
