@@ -42,7 +42,7 @@ automated move (with a small additional fee) between standard and IA
 #### S3 glacier deep archive
 - 12 hours to retrieve
 
-### S3 lifecycle management
+### S3 lifecycle policy
 move data automatically between tiers
 
 
