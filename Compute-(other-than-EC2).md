@@ -47,6 +47,8 @@ Async invocationsの成功時、失敗時それぞれの結果の行き先をLam
 
 
 ## API Gateway
+Integrates with Lambda. Expects immediate synchronous response from Lambda (30-sec timeout)
+
 ### Endpoint types
 - Edge-optimized: automatic CloudFront
 - Regional
