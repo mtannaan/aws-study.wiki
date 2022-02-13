@@ -7,6 +7,7 @@
   - 1 or 3 years
   - 割引がある場合もある
   - All/partial/no upfrontのオプション (no upgrontかつreservedとは？)
+  - Unlike Savings Plans, Reserved Instances do not require you to commit to a consistent amount of compute usage over the duration of the contract.
 - Dedicated Hosts
   - no multi-tenancy
 
