@@ -9,6 +9,10 @@ Trigger -> Lambda function
 
 Running time < 15 min
 
+## Lightsail
+コンピューティング環境だけでなく、ストレージ、スナップショット、ロードバランサー機能、ファイアウォール、DNS機能など、いくつもの機能が揃っています。
+CMSが同梱されているおぷしょんなどもある。
+
 ## Container
 - Access to underlying env
 - efficiency & portability
