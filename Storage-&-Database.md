@@ -15,6 +15,12 @@ EC2 instanceのlifecycleとは独立なEBS volumeを使うことでデータを�
 - max 5TB per obj
 - versioning
 
+### S3のコスト
+- 保存GB
+- outbound traffic
+- number of http requests
+- (inboundや、リージョン内の他サービスとのデータ転送は無料)
+
 ### Storage classes
 #### S3 standard
 - 11 nines of durability
