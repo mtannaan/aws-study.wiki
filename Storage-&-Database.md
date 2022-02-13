@@ -19,7 +19,7 @@ EC2 instanceのlifecycleとは独立なEBS volumeを使うことでデータを�
 - 保存GB
 - outbound traffic
 - number of http requests
-- (inboundや、リージョン内の他サービスとのデータ転送は無料)
+- (inboundや、リージョン内・CloudFrontへの他サービスとのデータ転送は無料)
 
 ### Storage classes
 #### S3 standard
