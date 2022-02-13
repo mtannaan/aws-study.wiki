@@ -1,4 +1,5 @@
 ## Lambda
+https://explore.skillbuilder.aws/learn/course/99/play/497/aws-lambda-foundations
 
 Serverless
 
@@ -9,6 +10,54 @@ SSH接続できない。Printの結果などはCloudWatch Logsで見る。
 Trigger -> Lambda function
 
 Running time < 15 min
+
+### permission
+- Event sourceにはlambdaをトリガするpermissionが必要
+  - Resource policy
+- lambda functionにはほかのサービスとinteractするpermissionが必要
+  - Execution role
+    - IAM policy + Trust policy (lambdaにassumeroleを許可するポリシー)
+  - たとえば、VPCにアクセスするためにENIを操作する許可など
+
+### Event sources
+- data store
+- endpoint
+- repository (logs, CI/CD, ...)
+- message services
+
+### Invocation type
+- Push (sync/async)
+- Poll (stream (DynamoDB, Kinasis = in-sequence) /non-stream (SQS = requeue on error))
+
+### Lambda Destinations
+Async invocationsの成功時、失敗時それぞれの結果の行き先をLambda, SNS, SQS, EventBridgeから指定できる
+
+### Cold start and Warm start
+- Cold start = Launch container & bootstrap
+- Provisioned Concurrency = prevent cold start
+
+### Config
+- Memory (proportional to CPU share)   - cost
+- Timeout (15 mins max)
+- Concurrency (limit, reservation, request rate)
+
+### SAM (Serverless Application Model)
+- SAM template => CloudFormation template
+- SAM CLI enables local testing
+
+
+## API Gateway
+### Endpoint types
+- Edge-optimized: automatic CloudFront
+- Regional
+- Private: only within VPC
+
+### Authorization options
+- IAM authorizer
+  - Sigv4 required for all requests (SHA-256 using IAM user's access key. `Authorization` header)
+- Lambda authorizer: custom authorization
+- Cognito (AAA service) authorizer: mobile or web apps with registration/sign-in within the app
+  - Cognito user pool passes OpenID token (JWT) to app, and app passes the token to the Gateway. Gateway performs a built-in auth check with the user pool
 
 ## Lightsail
 コンピューティング環境だけでなく、ストレージ、スナップショット、ロードバランサー機能、ファイアウォール、DNS機能など、いくつもの機能が揃っています。
