@@ -53,6 +53,8 @@ move data automatically between tiers
 
 ## RDS (Relational database service)
 - Aurora as one option of the available engines
+- sharding (行ごとに別のDBサーバに分割して書き込むことで負荷分散) はできない
+- 中〜高速のクエリ/書き込みレート (超高速はDynamoDBへ)
 
 ### Read Replica
 - offload GET requests
