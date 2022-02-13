@@ -4,6 +4,7 @@ Serverless
 
 Underlying infrastructure is transparent to users - provisioning, scaling, availability, maintenance, ...
 
+SSH接続できない。Printの結果などはCloudWatch Logsで見る。
 
 Trigger -> Lambda function
 
