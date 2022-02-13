@@ -69,13 +69,18 @@ move data automatically between tiers
 ## DynamoDB
 - A serverless KVS
   - less rigid schema
-- Table
+- Table (has **primary key** for identifying each item)
   - item
     - attr
 - multi AZ
 - query within single table..?
 - capacity unit (4KB read / 1KB write per sec) 単位でパフォーマンスを指定すると自動でスケール
 
+### Secondary index
+primary keyではクエリしきれないときにつくる。local (to a partition key) or global.
+
+### DynamoDB Streams
+an ordered flow of information about changes to a table
 
 ## DocumentDB
 compatible with MongoDB
