@@ -9,6 +9,8 @@ Send, store, receive messages
 
 scales automatically
 
+DLQ (dead letter queue)
+
 ## SNS
 
 can also send notification to end users
