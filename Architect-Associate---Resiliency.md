@@ -1,3 +1,8 @@
+## 前提
+- 単一AZはNG
+- prefer managed
+- everything fails
+
 ## Storage
 - instance store (ephemeral volume)
   - particular EC2 instance
