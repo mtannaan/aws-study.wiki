@@ -54,6 +54,10 @@ move data automatically between tiers
 ## RDS (Relational database service)
 - Aurora as one option of the available engines
 
+### Read Replica
+- offload GET requests
+- can elevate to standalone
+
 ## Aurora
 - Managed database - MySQL, Postgres
 - 6 copies
@@ -68,6 +72,8 @@ move data automatically between tiers
     - attr
 - multi AZ
 - query within single table..?
+- capacity unit (4KB read / 1KB write per sec) 単位でパフォーマンスを指定すると自動でスケール
+
 
 ## DocumentDB
 compatible with MongoDB
