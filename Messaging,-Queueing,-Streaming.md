@@ -15,6 +15,8 @@ Standard vs FIFO queue
 
 Messages may be delivered more than once (e.g. partial failure in a batch) - idempotent functions, may want to explicitly delete each item
 
+visibility timeout
+
 ## SNS
 
 can also send notification to end users
@@ -80,3 +82,8 @@ per-stream configurable retention period
 ![image](https://user-images.githubusercontent.com/12782884/154796365-e9725a48-c154-47fd-89b4-16c02e772229.png)
 
 
+## Error handling in event-based processing
+- bisect on function error (stream)
+- max retries (when async)
+- on failure destination: SNS topic, SQS queue, EventBridge event bus, Lambda func
+- DLQ
