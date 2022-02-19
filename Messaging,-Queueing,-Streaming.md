@@ -43,3 +43,39 @@ wait state will not cost
   - LambdaがS3のsigned URLをclientに返却し、clientがS3にアクセス
   - issue AssumeRole call in the function for temporary credentials
 
+
+## Kinesis
+- Data Firehose: shardやaggregationの面倒を見てくれる。
+  - simple
+  - unordered, possibly duplicated delivery
+  - 3 retries on failure
+  - single destination
+- Data Streams
+  - Flexibility, complexity
+  - ordered, once delivery
+  - HoL blocking
+  - multiple consumers
+- Data Analytics: near real-time SQL (or Apache FLINK) analytics from stream to stream
+
+
+per-stream configurable retention period
+
+- Stream
+  - Shard: horizontal scaling
+    - Sequence of data records
+      - sequence number  (unique per partition key in its shard)
+      - partition key  (groups data by shard within a stream)
+      - data blob
+
+- Shard limit
+  - write: 1000 records or 1MB / s
+  - read: 5 transactions or 2MB / s
+
+- Aggregation
+  - 複数の（ユーザの）レコードを1つのKinesis data recordに詰め込む
+  - kinesis producer/client library (SDK的な？) が面倒を見てくれる
+
+## Streaming vs Messaging
+![image](https://user-images.githubusercontent.com/12782884/154796365-e9725a48-c154-47fd-89b4-16c02e772229.png)
+
+
