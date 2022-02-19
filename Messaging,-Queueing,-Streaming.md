@@ -50,6 +50,7 @@ wait state will not cost
   - unordered, possibly duplicated delivery
   - 3 retries on failure
   - single destination
+  - target must be S3, Redshift, Elasticsearch, or Splunk
 - Data Streams
   - Flexibility, complexity
   - ordered, once delivery
