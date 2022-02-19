@@ -9,7 +9,7 @@ Send, store, receive messages
 
 scales automatically
 
-DLQ (dead letter queue): failed messages
+DLQ (dead letter queue): failed messagesがこのSNS or SQSにいく
 
 Standard vs FIFO queue
 
@@ -33,6 +33,10 @@ orchestrates multiple backend processes - e.g. Lambda functions
       - Activity workers
 
 wait state will not cost
+
+- SAGA Pattern
+  - **each** step within a larger transaction includes compensating transactions that undo **the predecessors**
+  - microserviceでACID的な特性を得るためのベストプラクティス
 
 ## Passing async results
 - Client polling (e.g. to /status, /get-results)
