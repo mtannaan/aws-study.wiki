@@ -10,6 +10,13 @@ Internet -> Internet Gateway (IGW) -> VPC
 ## Subnet
 Control access to the gateway by dividing into subnets (public / private)
 
+- 5 reserved IPs
+  - 0: Network address
+  - 1: VPC local router
+  - 2: DNS server
+  - 3: reserved
+  - 255: broadcast
+
 ## Network ACL
 - subnet level virtual firewall
 - by default, allow all
