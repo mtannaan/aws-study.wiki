@@ -35,3 +35,5 @@ Deregistration delay: scale inするときに、新規のルーティングを�
 ## Misc
 - インスタンスのメタデータはリンクローカルアドレスにHTTPリクエストすると取得できる
   - `curl http://169.254.169.254/latest/meta-data/`
+- Stop: メモリが失われる
+- Stop-hibernate: メモリをEBS root volumeに退避して保存する
