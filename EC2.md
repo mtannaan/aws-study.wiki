@@ -31,3 +31,7 @@ ELBへの負荷が高まった場合は、ELB自体がスケールする。追�
 システム内のfront end - back end間の通信もELBが使える。decoupled arch
 
 Deregistration delay: scale inするときに、新規のルーティングをやめてから、完全に登録解除するまでのdelay
+
+## Misc
+- インスタンスのメタデータはリンクローカルアドレスにHTTPリクエストすると取得できる
+  - `curl http://169.254.169.254/latest/meta-data/`
