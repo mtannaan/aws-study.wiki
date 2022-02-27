@@ -14,7 +14,7 @@ EC2 instanceのlifecycleとは独立なEBS volumeを使うことでデータを�
 - Bucket
 - max 5TB per obj
 - versioning
-- 一度のPUTで5GBまでなので、それを超える場合はmulti-part uploadを使用する
+- 一度のPUTで5GBまで。超えそうな場合はmulti-part uploadを使用する。ちなみにS3 consoleだと160GBまでいける
 
 ### S3のコスト
 - 保存GB
