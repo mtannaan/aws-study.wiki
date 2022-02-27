@@ -10,6 +10,8 @@ Internet -> Internet Gateway (IGW) -> VPC
 ## Subnet
 Control access to the gateway by dividing into subnets (public / private)
 
+VPCはRegion単位、SubnetはAZ単位。
+
 - 5 reserved IPs
   - 0: Network address
   - 1: VPC local router
