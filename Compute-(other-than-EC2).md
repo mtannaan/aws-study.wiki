@@ -73,5 +73,10 @@ CMSが同梱されているおぷしょんなどもある。
 ### ECS - container, EKS - k8s
 container orchestration tool - do something on "cluster"
 
+- ECS agent 
+  - installed to EC2 instances and used to e.g. launching containers
+- Task (ほぼイコールpod) definitions
+  - JSON describing one or more containers. name, image, memory, cpu, ...
+
 Runs on EC2 or Fargate
  (managed)
