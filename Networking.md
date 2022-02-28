@@ -12,6 +12,8 @@ Control access to the gateway by dividing into subnets (public / private)
 
 VPCはRegion単位、SubnetはAZ単位。
 
+Private subnetからインターネットに通信するためには、NAT Gatewayをpublic subnetに置いて中継してもらう必要がある。
+
 - 5 reserved IPs
   - 0: Network address
   - 1: VPC local router
