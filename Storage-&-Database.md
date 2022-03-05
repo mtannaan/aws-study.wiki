@@ -67,6 +67,11 @@ move data automatically between tiers
   - 消すのも手動
 - 新しいDB instanceを立ててrestoreする
 
+### RDS Multi-AZ
+- primary-standbyの2つを常に保証する
+- primaryが落ちたらstandbyが昇格する。primaryがもう動けないなら、新しいstandby DB instanceが立てられる
+- 切り替えはDNSで実施される
+
 
 ### Read Replica
 - offload GET requests
