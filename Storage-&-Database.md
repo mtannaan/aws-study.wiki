@@ -56,6 +56,17 @@ move data automatically between tiers
 - Aurora as one option of the available engines
 - sharding (行ごとに別のDBサーバに分割して書き込むことで負荷分散) はできない
 - 中〜高速のクエリ/書き込みレート (超高速はDynamoDBへ)
+- 後ろにEC2 (DB instance) がいる。Subnetを指定する
+
+### Backup
+- Automatic backups
+  - 0(disabled) - 35 days retention
+  - バックアップは "backup window" の時間に行われる
+- Manual snapshots
+  - 手動
+  - 消すのも手動
+- 新しいDB instanceを立ててrestoreする
+
 
 ### Read Replica
 - offload GET requests
