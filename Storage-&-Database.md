@@ -69,8 +69,9 @@ move data automatically between tiers
 
 ### RDS Multi-AZ
 - primary-standbyの2つを常に保証する
+- 同期的にreplication
 - primaryが落ちたらstandbyが昇格する。primaryがもう動けないなら、新しいstandby DB instanceが立てられる
-- 切り替えはDNSで実施される
+- 切り替えはDNSで実施される。Endpointは変わらないが、一時的に繋がらなくなったらDNSのキャッシュを消すといった工夫は必要
 
 
 ### Read Replica
