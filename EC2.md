@@ -13,6 +13,9 @@
 
 Cost Explorerで過去の使用量を見たり、planのrecommendationをもらえる
 
+## User data
+起動時に実行されるスクリプト
+
 ## Auto Scaling
 
 dynamic scaling and predictive scaling
@@ -21,6 +24,12 @@ dynamic scaling and predictive scaling
   - minimum capacity
   - desired capacity  - defaults to minimum
   - maximum capacity
+  - Launch templateでどのようなインスタンスを立ち上げるかを指定できる
+  - 収容するsubnetのリストを指定する
+- Scaling policy: desired capacityを決める
+  - simple scaling policy: alarmとaction (instanceの増加量・設定値など)
+  - step scaling policy: scaling中も別stepのactionがトリガできる
+  - Target tracking scaling policy: CPU, network (in/out), requestsのターゲット値を指定する
 
 ## Elastic Load Balancing (ELB)
 
