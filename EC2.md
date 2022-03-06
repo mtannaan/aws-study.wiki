@@ -22,7 +22,7 @@ dynamic scaling and predictive scaling
   - desired capacity  - defaults to minimum
   - maximum capacity
 
-## Elastic Load Balancing
+## Elastic Load Balancing (ELB)
 
 ELBへの負荷が高まった場合は、ELB自体がスケールする。追加コストなし。
 
@@ -31,6 +31,18 @@ ELBへの負荷が高まった場合は、ELB自体がスケールする。追�
 システム内のfront end - back end間の通信もELBが使える。decoupled arch
 
 Deregistration delay: scale inするときに、新規のルーティングをやめてから、完全に登録解除するまでのdelay
+
+- ALB
+  - ヘッダやパスなどHTTP(S)の情報をもとにルーティングできる
+  - RRかleast outstanding (処理中の) requests algoでLBする
+  - redirectや固定的な応答もこなせる
+  - User authenticationもこなせる (OpenID connect, SAML, LDAP, ...)
+- NLB
+  - TCP, UDP, TLS
+  - source IP addressベースでsticky session (ALBだとcookie)
+  - source IP addressが変わらない (ALBだとかわる)
+  - 高パフォーマンス (ALBだとスケーリングに時間がかかる)
+- TLS offloadingはどっちもできる
 
 ## Misc
 - インスタンスのメタデータはリンクローカルアドレスにHTTPリクエストすると取得できる
