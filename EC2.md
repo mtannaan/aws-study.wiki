@@ -16,6 +16,11 @@ Cost Explorerで過去の使用量を見たり、planのrecommendationをもら�
 ## User data
 起動時に実行されるスクリプト
 
+## AMI
+- AMIはリージョンに紐づくが、リージョン間でコピーすることはできる。
+- AMIを別アカウントに共有することもできる
+- Image Builderを使って、AMI内のソフトウェアの更新作業などを自動化することができる
+
 ## Auto Scaling
 
 dynamic scaling and predictive scaling
