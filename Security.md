@@ -15,6 +15,8 @@
 
 Policyが意図通りに動作するか、policy simulatorで確認できる。
 
+sts:assumeRoleで別アカウントのユーザに自アカウントのroleを付与することもできる
+
 ## AWS Organization
 - manage multiple AWS accounts
 - billing
