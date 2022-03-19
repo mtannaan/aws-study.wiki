@@ -14,6 +14,10 @@ VPCはRegion単位、SubnetはAZ単位。
 
 Private subnetからインターネットに通信するためには、NAT Gatewayをpublic subnetに置いて中継してもらう必要がある。
 
+Private subnetからサービス (e.g. S3) にアクセスするためには、インターネット (NAT GW) 経由か、VPC endpointを経由する必要がある。
+
+S3やDynamoDB向けにはGateway型の（=ルートテーブルにエントリ追加）、それ以外にはinterface型 (サブネット内にENI追加)のVPC endpointが用いられる。
+
 - 5 reserved IPs
   - 0: Network address
   - 1: VPC local router
