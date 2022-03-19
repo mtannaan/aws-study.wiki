@@ -13,7 +13,11 @@
   - Groups - policy is attached
   - Roles - temporary associated permissions
 
+Permission boundaryによって、権限の上限を定められる。（たとえば、ユーザ個別のpolicyでIAMの権限を与えても、permission boundaryで許可されていなければ、許可されない。）
+
 Policyが意図通りに動作するか、policy simulatorで確認できる。
+
+Access analyzerで「信頼ゾーン」を設定すると、そのゾーンの外に権限を与えるIAM policyをfindingとして検知できる。これが意図通りであれば、アーカイブすればよい。
 
 sts:assumeRoleで別アカウントのユーザに自アカウントのroleを付与することもできる
 
