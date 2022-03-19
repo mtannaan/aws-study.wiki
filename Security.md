@@ -13,6 +13,8 @@
   - Groups - policy is attached
   - Roles - temporary associated permissions
 
+Policyが意図通りに動作するか、policy simulatorで確認できる。
+
 ## AWS Organization
 - manage multiple AWS accounts
 - billing
