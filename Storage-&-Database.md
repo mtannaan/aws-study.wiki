@@ -4,6 +4,7 @@ EC2を使うとき、実際にホストにくっついているinstance store vo
 EC2 instanceのlifecycleとは独立なEBS volumeを使うことでデータを永続させる。
 
 - Snapshotを撮れる。Incremental backup.
+　　- DLM (data lifecycle management) でスナップショットをスケジュールできる
 - AZ level
 - must be in the same AZ as EC2 instance
 
