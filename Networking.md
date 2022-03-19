@@ -35,6 +35,12 @@ S3やDynamoDB向けにはGateway型の（=ルートテーブルにエントリ�
 - by default, deny all ingress traffic and allow all egress traffic
 - stateful (can bypass return traffic)
 
+## VPC peering
+vpc-vpc間を1-1でつなぐ。
+
+## Transit gateway
+vpc間をスター構造でつなぐ。VPNも含められる？
+
 ## Route 53
 ### Routing policies
 - latency
