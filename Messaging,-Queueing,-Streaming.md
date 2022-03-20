@@ -17,7 +17,7 @@ Messages may be delivered more than once (e.g. partial failure in a batch) - ide
 
 - visibility timeout: メッセージを最初に処理したコンシューマ以外から一定期間見えなくする機能
 - 遅延キュー: メッセージを投入してから一定期間、どのコンシューマからも見えなくする機能
-- 配信遅延: >0sでlong polling
+- 受信待機時間: >0sでlong polling
 
 ## SNS
 
