@@ -45,6 +45,7 @@ vpc間をスター構造でつなぐ。VPNも含められる？
 ### Routing policies
 - latency
 - geolocation DNS
+  - たとえば国ごとにコンテンツを制限したりカスタマイズできる
 - geoproximity
 - weighted round robin
 
