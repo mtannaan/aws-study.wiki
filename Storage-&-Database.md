@@ -47,6 +47,15 @@ automated move (with a small additional fee) between standard and IA
 ### S3 lifecycle policy
 move data automatically between tiers
 
+### S3のクロスアカウントアクセス
+- バケット全体: bucket policyにアカウントを指定 + IAMポリシー
+- 特定オブジェクト: ACLにアカウントを指定 + IAMポリシー
+- AssumeRole
+- object ownerの設定 + bucket-owner-full-controlのACL が必要かも（さもないとwriter=ownerになる）
+
+### Access Point
+- 公開範囲や権限をAPごとに設定できる
+- Multi-region access pointに複数リージョンの複数バケットをぶらさげられる
 
 ## EFS (Elastic file system)
 - access from multiple EC2 instances at the same time
@@ -78,6 +87,9 @@ move data automatically between tiers
 ### Read Replica
 - offload GET requests
 - can elevate to standalone
+
+### Cache
+- Elasticacheと連携できる
 
 ### Aurora
 - Managed database - MySQLやPostgres互換のオプション
