@@ -123,7 +123,9 @@ graph DB
 100% immutability
 
 ## RedShift
-DWH - historical analytics across complex data
+- DWH - historical analytics across complex data
+- Redshift spectrumでS3をバックエンドにしたデータレイクを実現できる
+
 
 ## Database Migration Service (DMS)
 - migrate On-premises / EC2 /RDS => EC2 /RDS
