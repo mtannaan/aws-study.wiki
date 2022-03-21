@@ -39,6 +39,10 @@
 ## CloudFormation
 template (definition) -> stack (set of resources)
 
-マッピング機能でregionごとに異なる値 (e.g. AMIのID) をセットしておくことができる
+- マッピング機能でregionごとに異なる値 (e.g. AMIのID) をセットしておくことができる
+- Parameterを !Ref で参照できる
+- 作ったリソースに（たとえば手動で)変更が加わったときは、「ドリフト」として確認できる。
+- 変更セット: dry-runのように、どのような変更が加わるかを確認できる
+- StackSet: リージョンやアカウントをまたがってテンプレートを適用できる
 
 
