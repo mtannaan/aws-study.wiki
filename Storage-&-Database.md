@@ -62,6 +62,8 @@ move data automatically between tiers
 - Region level
 - auto scales
 
+「マウントターゲット」をVPCに配置してアクセスする。**マウントターゲットはAZに1つのみ。**
+
 ## RDS (Relational database service)
 - Aurora as one option of the available engines
 - 中〜高速のクエリ/書き込みレート (超高速はDynamoDBへ)
