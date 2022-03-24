@@ -64,9 +64,9 @@ move data automatically between tiers
 
 ## RDS (Relational database service)
 - Aurora as one option of the available engines
-- sharding (行ごとに別のDBサーバに分割して書き込むことで負荷分散) はできない
 - 中〜高速のクエリ/書き込みレート (超高速はDynamoDBへ)
 - 後ろにEC2 (DB instance) がいる。時間課金。Subnetを指定する
+- Auto scalingはストレージ容量のみ。
 
 ### Backup
 - Automatic backups
