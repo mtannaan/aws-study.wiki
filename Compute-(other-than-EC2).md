@@ -7,9 +7,9 @@ Underlying infrastructure is transparent to users - provisioning, scaling, avail
 
 SSH接続できない。Printの結果などはCloudWatch Logsで見る。
 
-Trigger -> Lambda function
-
-Running time < 15 min
+- Running time < 15 min
+- 1000 concurrent runs
+- 512MB tmp storage
 
 ### permission
 - Event sourceにはlambdaをトリガするpermissionが必要
