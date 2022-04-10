@@ -50,7 +50,7 @@ Async invocationsの成功時、失敗時それぞれの結果の行き先をLam
 Integrates with Lambda. Expects immediate synchronous response from Lambda (30-sec timeout)
 
 - HTTP API: just a proxy
-- REST API: validation, transformation (mapping)
+- REST API: validation of input/output (models by JSON schema) , transformation (mapping by Velocity Template Language (VTL))
 - WebSocket API
 
 ### Endpoint types
