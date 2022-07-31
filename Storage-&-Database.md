@@ -91,6 +91,7 @@ move data automatically between tiers
 - offload GET requests
 - can elevate to standalone
 - Multi-AZとは異なり、connection stringは変わる
+- 別regionにも作れる
 
 ### Cache
 - Elasticacheと連携できる
