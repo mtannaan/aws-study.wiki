@@ -90,6 +90,7 @@ move data automatically between tiers
 ### Read Replica
 - offload GET requests
 - can elevate to standalone
+- Multi-AZとは異なり、connection stringは変わる
 
 ### Cache
 - Elasticacheと連携できる
