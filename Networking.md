@@ -64,5 +64,7 @@ vpc間をスター構造でつなぐ。VPNも含められる？
 - geoproximity
   - lat & lon
   - more bias, more traffic
+- multi-value
+  - responds with up to 8 *healthy* records
 
 
