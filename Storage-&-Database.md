@@ -89,6 +89,7 @@ move data automatically between tiers
 
 ### Read Replica
 - offload GET requests
+- 非同期的にreplication
 - can elevate to standalone
 - Multi-AZとは異なり、connection stringは変わる
 - 別regionにも作れる
