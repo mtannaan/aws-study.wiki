@@ -52,10 +52,17 @@ vpc間をスター構造でつなぐ。VPNも含められる？
 
 
 ### Routing policies
+- simple
+  - 1つの値、or ランダムに並び替えた複数値回答
+  - no health checks
 - latency
+- weighted round robin
+- failover
+  - responds with primary if any of primary is healthy
 - geolocation DNS
   - たとえば国ごとにコンテンツを制限したりカスタマイズできる
 - geoproximity
-- weighted round robin
+  - lat & lon
+  - more bias, more traffic
 
 
