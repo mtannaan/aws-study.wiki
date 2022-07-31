@@ -42,6 +42,15 @@ vpc-vpc間を1-1でつなぐ。
 vpc間をスター構造でつなぐ。VPNも含められる？
 
 ## Route 53
+### CNAME vs Alias
+- CNAME
+  - Hostname -> hostname
+  - Only for non-root domain (sub.example.com)
+- Alias
+  - Hostname -> AWS service
+  - Also works for root domain
+
+
 ### Routing policies
 - latency
 - geolocation DNS
