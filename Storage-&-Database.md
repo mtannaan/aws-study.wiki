@@ -58,6 +58,12 @@ move data automatically between tiers
 - 公開範囲や権限をAPごとに設定できる
 - Multi-region access pointに複数リージョンの複数バケットをぶらさげられる
 
+### Encryption
+- SSE-S3: `x-amz-server-side-encryption: AES256`
+- SSE-KMS: `x-amz-server-side-encryption: aws:kms`
+- SSE-C: `x-amz-server-side​-encryption​-customer-key` やalgorithmなどをヘッダに。HTTPS必須。
+- CSE： e.g. Amazon S3 Encryption Client
+
 ## EFS (Elastic file system)
 - access from multiple EC2 instances at the same time
 - Region level
