@@ -47,3 +47,9 @@ automated security assessments
 
 ## Amazon GuardDuty
 continuous threat detection
+
+## AWS STS
+- aws sts decode-authorization-message
+  - Authエラーのメッセージは暗号化されて返される。これをデコードするAction
+- aws sts get-session-token
+  - CLIでMFAを使うためのコマンド
