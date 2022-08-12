@@ -24,6 +24,9 @@ CodeDeploy Agentが必要。このAgentが変更をpollしたりdeployしたり�
 
 Deployment group = tagged EC2 instances. ASGかその一部？　`DEPLOYMENT_GROUP_NAME` env varで指定できる
 
+### IAM Roles
+- DodeDeployがEC2などを制御するIAM roleが必要
+- それとは別に、たとえばEC2がS3からartifactを取ってくるための権限 (e.g. S3ReadOnlyAccess) も必要
 
 ## CodePipeline
 中間artifactはS3に保存される
