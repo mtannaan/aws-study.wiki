@@ -22,7 +22,7 @@ CodeDeploy Agentが必要。このAgentが変更をpollしたりdeployしたり�
   - all at once - downtimeあり
   - custom
 
-Deployment group = tagged EC2 instances. ASGかその一部？　`DEPLOYMENT_GROUP_NAME` env varで指定できる
+Deployment group = tagged EC2 instances, ASGなど　`DEPLOYMENT_GROUP_NAME` env varで指定できる
 
 ### IAM Roles
 - DodeDeployがEC2などを制御するIAM roleが必要
