@@ -1,10 +1,6 @@
 ## Lambda
 https://explore.skillbuilder.aws/learn/course/99/play/497/aws-lambda-foundations
 
-Serverless
-
-Underlying infrastructure is transparent to users - provisioning, scaling, availability, maintenance, ...
-
 SSH接続できない。Printの結果などはCloudWatch Logsで見る。
 
 - Running time < 15 min
@@ -27,7 +23,7 @@ SSH接続できない。Printの結果などはCloudWatch Logsで見る。
 
 ### Invocation type
 - Push (sync/async)
-  - Async eventの場合は、入力はevent queueに貯められて3回リトライ。失敗したらDLQ (SQS or SNS) へ
+  - Async eventの場合は、入力はevent queueに貯められて最大3回リトライ (configurable)。失敗したらDLQ (SQS or SNS) へ
 - Poll (stream (DynamoDB, Kinasis = in-sequence) /non-stream (SQS = requeue on error))
 
 ### Lambda Destinations
