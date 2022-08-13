@@ -37,6 +37,7 @@ X-Ray in ECS
 - Task definitionで設定する
   - daemon containerのUDPポート開放
   - AWS_XRAY_DAEMON_ADDRESS = host:port
+    - hostには`links`の設定も必要 (Docker composeのように、container名をDNS名として使う設定)
 
 ## AWS CloudTrail
 
