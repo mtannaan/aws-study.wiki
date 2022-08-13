@@ -5,6 +5,9 @@ SSH接続できない。Printの結果などはCloudWatch Logsで見る。
 
 - Running time < 15 min
 - 1000 concurrent runs
+  - これはper accountで、per functionではない
+  - 1つのfunctionが食い潰すのを防ぎたければ、reserved concurrencyを設定する
+  - support ticketを切ると、増やせる
 - 512MB tmp storage
 
 ### Permission
