@@ -18,6 +18,7 @@ CloudWatch unified agentでログや、詳細なmetric (RAMなど) を報告で�
 
 ### dashboard
 ### alarms
+通常は1分単位で指定できるが、high resolution alarmで10s単位の指定もできる
 
 ## X-Ray
 - segments: apps
