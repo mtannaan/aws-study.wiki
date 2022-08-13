@@ -7,7 +7,7 @@ SSH接続できない。Printの結果などはCloudWatch Logsで見る。
 - 1000 concurrent runs
 - 512MB tmp storage
 
-### permission
+### Permission
 - Event sourceにはlambdaをトリガするpermissionが必要
   - Resource policy
 - lambda functionにはほかのサービスとinteractするpermissionが必要
@@ -43,6 +43,11 @@ Async invocationsの成功時、失敗時それぞれの結果の行き先をLam
 - Memory (proportional to CPU share)   - cost
 - Timeout (15 mins max)
 - Concurrency (limit, reservation, request rate)
+
+### Networking
+
+LambdaをVPC内で実行することができる。ENIをつくるので、そのためのpermissionが必要。
+Public IPはつかないので、VPC内で実行かつインターネットにアクセスしたければ、private subnetにLambdaを置いてNAT gateway経由で接続する必要がある。
 
 ### SAM (Serverless Application Model)
 - SAM template => CloudFormation template
