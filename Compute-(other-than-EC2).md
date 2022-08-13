@@ -8,7 +8,8 @@ SSH接続できない。Printの結果などはCloudWatch Logsで見る。
   - これはper accountで、per functionではない
   - 1つのfunctionが食い潰すのを防ぎたければ、reserved concurrency (意味的には, limit) を設定する。
   - support ticketを切ると、増やせる
-- 512MB tmp storage
+- Deployment size limit: 50MB .zip, 250MB uncompressed 
+- 512MB `/tmp` storage. 50MB超えるファイルはこちらを使うのがよさそう
 
 ### Permission
 - Event sourceにはlambdaをトリガするpermissionが必要
