@@ -24,7 +24,12 @@ SSH接続できない。Printの結果などはCloudWatch Logsで見る。
 ### Invocation type
 - Push (sync/async)
   - Async eventの場合は、入力はevent queueに貯められて最大3回リトライ (configurable)。失敗したらDLQ (SQS or SNS) へ
-- Poll (stream (DynamoDB, Kinasis = in-sequence) /non-stream (SQS = requeue on error))
+- Event source mapping
+  - Polling
+  - from stream (DynamoDB, Kinasis = in-sequence) 
+  - from non-stream (SQS = requeue on error))
+  - **synchronous** invocation
+    - SQSでDLQを使う場合は、LambdaのDLQ (=async invoke用) ではなくSQSのDLQを使う
 
 ### Lambda Destinations
 Async invocationsの成功時、失敗時それぞれの結果の行き先をLambda, SNS, SQS, EventBridgeから指定できる
