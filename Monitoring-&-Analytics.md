@@ -45,8 +45,10 @@ records API calls for your account.
 
 updated within 15 minutes after an API call
 
+retentionは90日。それ以上はS3に転送するとよい
+
 ### CloudTrail Insights
-automatically detect unusual API activities
+automatically detect unusual API activities, hitting service quota, ...
 
 ### AWS Trusted Advisor
 
