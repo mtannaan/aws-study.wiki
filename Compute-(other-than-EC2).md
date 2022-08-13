@@ -26,7 +26,8 @@ SSH接続できない。Printの結果などはCloudWatch Logsで見る。
   - Async eventの場合は、入力はevent queueに貯められて最大3回リトライ (configurable)。失敗したらDLQ (SQS or SNS) へ
 - Event source mapping
   - Polling
-  - from stream (DynamoDB, Kinasis = in-sequence) 
+  - from stream (DynamoDB, Kinesis = in-sequence) 
+    - Kinesisの場合、10 batch per shardを並列処理できる
   - from non-stream (SQS = requeue on error))
   - **synchronous** invocation
     - SQSでDLQを使う場合は、LambdaのDLQ (=async invoke用) ではなくSQSのDLQを使う
