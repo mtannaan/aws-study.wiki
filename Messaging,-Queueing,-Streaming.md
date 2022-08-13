@@ -9,15 +9,23 @@ Send, store, receive messages
 
 scales automatically
 
-DLQ (dead letter queue): failed messagesがこのSNS or SQSにいく
+256kB per message
 
-Standard vs FIFO queue
+- DLQ (dead letter queue)
+  - failed messages (MaximumReceivesを超過) がこのSNS or SQSにいく
+  - たとえばconsumerの処理を修正したなどでもういちどmessageを処理したいとき、DLQのメッセージをsource queueにredriveできる
 
-Messages may be delivered more than once (e.g. partial failure in a batch) - idempotent functions, may want to explicitly delete each item
+Queueの種類
+- Standard queue: OOO, at least once
+- FIFO queue: in-order, exactly once
+  - 5分間のintervalの間でdedupする。dedup IDを明示的に指定するか、content-based dedup (SHA-256 hash) を設定する。
 
+Important concepts
 - visibility timeout: メッセージを最初に処理したコンシューマ以外から一定期間見えなくする機能
 - 遅延キュー: メッセージを投入してから一定期間、どのコンシューマからも見えなくする機能
-- 受信待機時間: >0sでlong polling
+- 受信待機時間: >0sでlong polling (max 20s)
+
+256kBより長いメッセージを送りたい場合は、S3に置いて、置いたことをSQSで通知。Extended Clientでこれを実装できる
 
 ## SNS
 
