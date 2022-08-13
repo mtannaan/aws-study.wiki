@@ -11,6 +11,8 @@ scales automatically
 
 256kB per message
 
+max 14 days retention
+
 - DLQ (dead letter queue)
   - failed messages (MaximumReceivesを超過) がこのSNS or SQSにいく
   - たとえばconsumerの処理を修正したなどでもういちどmessageを処理したいとき、DLQのメッセージをsource queueにredriveできる
@@ -19,6 +21,7 @@ Queueの種類
 - Standard queue: OOO, at least once
 - FIFO queue: in-order, exactly once
   - 5分間のintervalの間でdedupする。dedup IDを明示的に指定するか、content-based dedup (SHA-256 hash) を設定する。
+  - dedupはmessage group単位。1つのmessage groupに1つのconsumer.
 
 Important concepts
 - visibility timeout: メッセージを最初に処理したコンシューマ以外から一定期間見えなくする機能
@@ -34,6 +37,10 @@ can also send notification to end users
 topic-wise pub/sub
 
 subscribers can be: mobile push, email, webhook, SQS, Lambda, ...
+
+FIFO topicの機能があるが、subscriberはSQSのFIFO queueに限定される。Fan-outに使う。
+
+Message filteringできる
 
 ## AWS Step Functions
 orchestrates multiple backend processes - e.g. Lambda functions
@@ -67,11 +74,21 @@ wait state will not cost
   - 3 retries on failure
   - single destination
   - target must be S3, Redshift, Elasticsearch, or Splunk
+  - Lambdaでtransformもできる (optional)
 - Data Streams
   - Flexibility, complexity
   - ordered, once delivery
   - HoL blocking
   - multiple consumers
+  - 1MB per blob
+  - Write capacity: Shardごとに1MB/s or 1000 records/s
+    - `ProvisionedThroughputExceeded`が出たら、partition keyを見直す（特定shardへ集中してるとき）か、retryするか、shardを増やす
+  - Read capacity
+    - shared fan-out consumerの場合、2MB/s per shard
+    - enhancedの場合、2MB/s per shard per consumer. Kinesisがconsumerにpushするので、遅延も短いしコストも高い
+  - Shard splitting: 混んでいるshardを2つに分ける。3つ以上はできない。古いshardは、中のrecordがすべてexpireすれば消される。
+  - Shard merging: splitの逆
+  - replay for 365 days
 - Data Analytics: near real-time SQL (or Apache FLINK) analytics from stream to stream
 
 
