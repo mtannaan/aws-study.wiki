@@ -35,6 +35,11 @@ SSH接続できない。Printの結果などはCloudWatch Logsで見る。
 ### Lambda Destinations
 Async invocationsの成功時、失敗時それぞれの結果の行き先をLambda, SNS, SQS, EventBridgeから指定できる
 
+### Execution context
+- DB connections, HTTP/DB clients, ...を使い回すことができる
+  - Pythonでは、handler関数の外 (module level) の変数が保たれる。Contextの保持中はhandler関数の外のコードは実行されない
+- `/tmp`も保たれる。512MB
+
 ### Cold start and Warm start
 - Cold start = Launch container & bootstrap
 - Provisioned Concurrency = prevent cold start
