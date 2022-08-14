@@ -139,8 +139,47 @@ AttributeはDBへのエントリ追加時に任意のものを指定・追加で
 ### Secondary index
 primary keyではクエリしきれないときにつくる。local (to a partition key) or global.
 
+- Local
+  - 同じpartition keyの中で、additional sort keyを作れる
+  - Table作成時のみにしかつくれない
+  - 最大5つ
+- Global
+  - Alternative primary key (partition only / partition + sort)
+  - Non-key attributeやsort key指定のクエリを高速化
+  - IndexへのRCU/WCUをprovisionする必要あり
+  - Table作成後も作成・変更できる
+- Attributeをindexに含める (projection) こともできる
+- GSIへの書き込みがthrottleされると、main tableもthrottleされる！
+
+### Query
+
+- table / local/global secondary index に対してクエリできる
+- `KeyConditionExpression`
+  - Partition keyはQueryするときに指定が必須
+  - sort keyは一致だけでなく、`>`や`<`, 文字列の前方一致なども使える
+- `FilterExpression`
+  - keyでないattributeでフィルタしてから返す (client side?)
+- 返り値は`Limit`の件数もしくは1MBが上限
+
+### Scan
+全件スキャン
+
+RCUの消費が激しいので、一部 (limit / 1MB) を読んでからpauseするなどの工夫
+
+### その他API
+- PutItem
+- DeleteItem
+- BatchWriteItem - Put/Delete for 25 items
+- GetItem
+- BatchGetItem - Get for 100 items
+
 ### DynamoDB Streams
 an ordered flow of information about changes to a table
+
+### TTL
+Expiry dateをnumber型 (UNIX timestamp) のattributeとして指定すると、その時刻から48h以内に自動で削除される (no WCU consumption)
+
+どのattributeを使うかは設定可能
 
 ## DocumentDB
 compatible with MongoDB
