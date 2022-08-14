@@ -81,6 +81,21 @@ Integrates with Lambda. Expects immediate synchronous response from Lambda (30-s
 - Regional
 - Private: only within VPC
 
+### Quota
+- account, stage, method limitがある
+- あるAPIが混むことでaccount limit (10000 rps) に達して他のAPIに影響を与えることがある
+- account limitは緩和申請が可能
+
+### Usage Plans & API Keys
+- API key (`x-api-key`) 単位でAPIの呼び出しを計測したり、throttling limitを設定したりできる
+- APIを顧客に提供するようなユースケースだと、こんなイメージ
+  - 各顧客に固有のapi keyを使ってもらう
+  - 各api keyをいずれかのusage planに含める
+  - 各usage planにlimitを設定する
+
+### CORS
+基本的にマネコンで「enable proxy」するだけで有効化してくれるが、Lambda proxy integrationの場合は、lambdaから`Access-Control-Allow-Origin`のheaderを返す必要がある
+
 ### Authorization options
 - IAM authorizer
   - Sigv4 required for all requests (SHA-256 using IAM user's access key. `Authorization` header)
