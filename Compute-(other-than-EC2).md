@@ -70,6 +70,12 @@ Integrates with Lambda. Expects immediate synchronous response from Lambda (30-s
 - REST API: validation of input/output (models by JSON schema) , transformation (mapping by Velocity Template Language (VTL))
 - WebSocket API
 
+### Stage
+- VersionをStageにdeployできる
+- Stage variable
+- StageごとにCanaryを設定できる
+  - Canaryが設定されたStageへのdeployは、最初はcanaryにdeployされる。問題なければpromoteを実施する
+
 ### Endpoint types
 - Edge-optimized: automatic CloudFront
 - Regional
