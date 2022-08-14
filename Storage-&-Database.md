@@ -118,6 +118,23 @@ move data automatically between tiers
 - multi AZ
 - query within single table..?
 - capacity unit (4KB read / 1KB write per sec) 単位でパフォーマンスを指定すると自動でスケール
+  - CU = two <=4kB eventually consistent read per sec
+  - CU = one <=4kB strongly consistent read per sec
+  - CU = one <=1kB write per sec
+  - Read 4kB, write 1kBに満たない単位は切り上げ (4.5kB recordはreadの場合8KB, writeの場合5kB recordとして計算)
+- Capacity unitを明示的に指定するprovisioned modeのほかに、on-demand modeもあるが、高い (2.5倍くらい)
+  - modeの切り替えは24hごとに可能
+  - 一時的にはburst capacityが使われるが、それを使い切るとthrottleがかかる
+  - 特定のpartition keyにアクセスが集中する "hot key" も原因になり得る
+  - 緩やかに上下するトラフィックであれば、provisioned mode + auto scaling (min, max, % target utilization) のほうが安い
+  - 急激なspikeなどはon-demandがよい
+
+### Primary key
+Partition key (unique) only, or, {partition key, sort key} (このsetがunique)
+
+データはpartition keyでグループ化・分散される
+
+AttributeはDBへのエントリ追加時に任意のものを指定・追加できるが、primary keyは変えられない
 
 ### Secondary index
 primary keyではクエリしきれないときにつくる。local (to a partition key) or global.
