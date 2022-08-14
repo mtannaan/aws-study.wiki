@@ -113,7 +113,7 @@ move data automatically between tiers
 - A serverless KVS
   - less rigid schema
 - Table (has **primary key** for identifying each item)
-  - item
+  - item (400kB max)
     - attr
 - multi AZ
 - query within single table..?
@@ -158,7 +158,7 @@ primary keyではクエリしきれないときにつくる。local (to a partit
   - Partition keyはQueryするときに指定が必須
   - sort keyは一致だけでなく、`>`や`<`, 文字列の前方一致なども使える
 - `FilterExpression`
-  - keyでないattributeでフィルタしてから返す (client side?)
+  - keyでないattributeでフィルタしてから返す (client side)
 - 返り値は`Limit`の件数もしくは1MBが上限
 
 ### Scan
@@ -172,6 +172,8 @@ RCUの消費が激しいので、一部 (limit / 1MB) を読んでからpauseす
 - BatchWriteItem - Put/Delete for 25 items
 - GetItem
 - BatchGetItem - Get for 100 items
+- TransactWriteItems
+- TransactGetItems: transaction系は2倍capacity unitを食う
 
 ### DynamoDB Streams
 an ordered flow of information about changes to a table
