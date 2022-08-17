@@ -55,6 +55,10 @@ wait state will not cost
   - **each** step within a larger transaction includes compensating transactions that undo **the predecessors**
   - microserviceでACID的な特性を得るためのベストプラクティス
 
+- Standard vs Express
+  - Standard workflows: 1 year max, exactly once
+  - Express workflows: 5 minutes max, at least once
+
 ## Passing async results
 - Client polling (e.g. to /status, /get-results)
 - SNS webhooks (trusted)
