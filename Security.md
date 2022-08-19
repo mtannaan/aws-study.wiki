@@ -40,7 +40,18 @@ sts:assumeRoleで別アカウントのユーザに自アカウントのroleを�
   - AWS Shield Advanced : detailed attack diagnostics, handle sophisticated DDoS attacks. paid. 
 
 ## AWS KMS (key management service)
-create, manage, and use cryptographic keys. You can also control the use of keys across a wide range of services and in your applications.
+create, manage, and use cryptographic keys. 
+
+Key policy (similar to resource policy).
+
+Quota applies in the account level. Good to use bucket key (S3 issues GenerateDataKey) for S3 SSE-KMS
+
+## SSM Parameter Store
+- Standard tier: no parameter policy (e.g. TTL)
+- Advanced tier: charges apply
+
+## Secrets Manager
+integrates with DBs, automatic rotation (Lambda function is provided)
 
 ## Amazon Inspector
 automated security assessments
@@ -49,6 +60,8 @@ automated security assessments
 continuous threat detection
 
 ## AWS STS
+temporary access for from 15 min up to 1 hour
+
 - aws sts decode-authorization-message
   - Authエラーのメッセージは暗号化されて返される。これをデコードするAction
 - aws sts get-session-token
