@@ -18,6 +18,8 @@ Private subnetからサービス (e.g. S3) にアクセスするためには、�
 
 S3やDynamoDB向けにはGateway型の（=ルートテーブルにエントリ追加）、それ以外にはinterface型 (サブネット内にENI追加)のVPC endpointが用いられる。
 
+サブネットマスクの長さは最大で/28. 
+
 - 5 reserved IPs
   - 0: Network address
   - 1: VPC local router
