@@ -29,3 +29,8 @@ S3は入力・出力いずれも指定する必要がある
 - Amazon Transcribe: 文字起こし
 - Amazon Rekognition: 画像・動画分析
 - Amazon Comprehend: NLP. テキストからインサイトや関係性を発見
+
+## Amazon SageMakerエンドポイントの自動スケーリング
+CloudWatchメトリクスをもとにスケーリングするようポリシーを設定できる
+
+
