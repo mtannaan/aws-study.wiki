@@ -1,5 +1,9 @@
 # Modelling
 
+## Feature Engineering
+- Bag of Words
+  - 単語を次元、出現頻度をその次元の座標としたベクトル
+
 ## SageMaker組み込みアルゴリズム
 
 - Linear Learner
@@ -31,6 +35,8 @@ S3は入力・出力いずれも指定する必要がある
 - Amazon Comprehend: NLP. テキストからインサイトや関係性を発見
 - Amazon Personalize: レコメンド・ユーザーセグメンテーション
 - Amazon Textract: OCRのすごいやつ
+- Amazon Mechanical Turk: crowdsourcing marketplace
+- Amazon SageMaker Ground Truth: ラベリングツール。PublicにするとMechanical Turkと連携
 
 ## API
 SageMakerエンドポイントを、Lambdaから呼び出す。LambdaをAPI Gatewayで公開する。
@@ -41,4 +47,10 @@ VPCをattachしてもしなくてもよい。「直接インターネットア�
 ## Amazon SageMakerエンドポイントの自動スケーリング
 SageMakerエンドポイントの裏にはEC2インスタンスがいる。CloudWatchメトリクスをもとにスケーリングするようポリシーを設定できる
 
+## Streaming Ingestion
+Kinesis Data Stream => Kinesis Data Firehose (+ Glue Catalog) => S3 => Athena JDBC Connector
 
+# EMR
+- マスターノード: クラスタ
+- コアノード: データ (HDFS)
+- タスクノード: コンピュート
